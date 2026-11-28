@@ -27,11 +27,11 @@ export default function ClubProfile({ onOpenProject }: { onOpenProject: (id: str
         <div className="flex flex-col gap-4">
           <section aria-labelledby="skills-h">
             <h2 id="skills-h" className="eyebrow">Skills</h2>
-            <dl className="m-0 mt-2 grid gap-1.5">
+            <dl className="m-0 mt-3 grid gap-3">
               {techStack.map((g) => (
-                <div key={g.group} className="grid gap-1 sm:grid-cols-[7.5rem_1fr]">
-                  <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-mist sm:pt-1">{g.group}</dt>
-                  <dd className="m-0 flex flex-wrap gap-1">{g.items.map((i) => <span key={i} className="chip !py-0 !text-xs">{i}</span>)}</dd>
+                <div key={g.group} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-x-4">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-mist sm:pt-1.5">{g.group}</dt>
+                  <dd className="m-0 flex flex-wrap gap-x-1.5 gap-y-1.5">{g.items.map((i) => <span key={i} className="chip !py-0 !text-xs">{i}</span>)}</dd>
                 </div>
               ))}
             </dl>
