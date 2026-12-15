@@ -80,7 +80,7 @@ export default function ClubDashboard({ onNavigate }: Props) {
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-bone/90">{manager.bio}</p>
             <p className="mt-5 border-l-2 border-neon pl-4">
               <span className="eyebrow block">Current role</span>
-              {manager.currentRole.title}, AI/ML @ {manager.currentRole.org}
+              {manager.currentRole.title} @ {manager.currentRole.org}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <button type="button" onClick={() => onNavigate('squad')} className="btn btn-primary !min-h-12">Enter squad management</button>

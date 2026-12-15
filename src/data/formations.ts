@@ -4,7 +4,7 @@ import type { Formation } from '../types'
  * Formation presets are data only. Player identity lives in projects.ts;
  * each slot just points at a project id. `null` means a vacant slot.
  * The 11 slotted projects are the starting XI; any project not in a formation
- * is on the bench (the roster has 16 projects).
+ * is on the bench (the roster has 17 projects).
  * Coordinates: x 0=left…100=right, y 0=attacking end…100=own goal line.
  */
 export const formations: Formation[] = [
@@ -21,7 +21,7 @@ export const formations: Formation[] = [
       { id: 'lcm', code: 'CM', x: 27, y: 51, projectId: 'aqi' },
       { id: 'cdm', code: 'CDM', x: 50, y: 59, projectId: 'drone' },
       { id: 'rcm', code: 'CM', x: 73, y: 51, projectId: 'nocode' },
-      { id: 'lw', code: 'LW', x: 16, y: 24, projectId: 'artifact' },
+      { id: 'lw', code: 'LW', x: 16, y: 24, projectId: 'shelfsight' },
       { id: 'st', code: 'ST', x: 50, y: 15, projectId: 'safeguard' },
       { id: 'rw', code: 'RW', x: 84, y: 24, projectId: 'twinformer' },
     ],
@@ -38,7 +38,7 @@ export const formations: Formation[] = [
       { id: 'rb', code: 'RB', x: 86, y: 72, projectId: 'spectrasense' },
       { id: 'ldm', code: 'CDM', x: 37, y: 58, projectId: 'drone' },
       { id: 'rdm', code: 'CDM', x: 63, y: 58, projectId: 'aqi' },
-      { id: 'lm', code: 'LM', x: 17, y: 36, projectId: 'artifact' },
+      { id: 'lm', code: 'LM', x: 17, y: 36, projectId: 'shelfsight' },
       { id: 'cam', code: 'CAM', x: 50, y: 37, projectId: 'nocode' },
       { id: 'rm', code: 'RM', x: 83, y: 36, projectId: 'twinformer' },
       { id: 'st', code: 'ST', x: 50, y: 14, projectId: 'safeguard' },
@@ -58,7 +58,7 @@ export const formations: Formation[] = [
       { id: 'cdm', code: 'CDM', x: 50, y: 61, projectId: 'drone' },
       { id: 'rcm', code: 'CM', x: 69, y: 52, projectId: 'twinformer' },
       { id: 'rwb', code: 'RWB', x: 91, y: 50, projectId: 'spectrasense' },
-      { id: 'lst', code: 'ST', x: 36, y: 17, projectId: 'artifact' },
+      { id: 'lst', code: 'ST', x: 36, y: 17, projectId: 'shelfsight' },
       { id: 'rst', code: 'ST', x: 64, y: 17, projectId: 'safeguard' },
     ],
   },

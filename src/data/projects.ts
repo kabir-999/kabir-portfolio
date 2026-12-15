@@ -7,7 +7,7 @@ import type { Project } from '../types'
  * - provenance 'brief'          → supplied in the product brief; richer write-up pending
  * Any `null` field is an honest placeholder and is shown as "Not yet documented".
  *
- * 15 projects: the 11 with a formation slot are the starting XI; the rest are the bench.
+ * 17 projects: the 11 with a formation slot are the starting XI; the rest are the bench.
  */
 export const projects: Project[] = [
   {
@@ -21,14 +21,14 @@ export const projects: Project[] = [
     provenance: 'github-profile',
     categories: ['Backend Systems'],
     overview:
-      'A vulnerability scanner combining static analysis with headless-Chromium crawling. Also referred to as Sentinel in the project brief.',
+      'A web security scanner that maps endpoints via static analysis and headless-Chromium crawling and tests 12 vulnerability categories, validating each finding through response analysis.',
     problem: 'Finding security holes in a web app without drowning in false alarms.',
     approach: [
-      '12 testing modules with anomaly-based validation to cut false positives.',
-      'Deterministic risk scoring with real-time SSE streaming.',
+      'Every finding is validated through response analysis, so teams act only on reproducible issues.',
+      'Coverage/confidence risk scoring, delivered live over SSE on a Dockerized AWS (Linux) deployment.',
     ],
-    tech: ['FastAPI', 'Playwright', 'PostgreSQL', 'AWS', 'Docker', 'React', 'TypeScript'],
-    results: [{ label: 'Testing modules', value: '12' }],
+    tech: ['Python', 'FastAPI', 'Playwright', 'React', 'TypeScript', 'Docker', 'AWS'],
+    results: [{ label: 'Vulnerability categories tested', value: '12' }],
     links: [{ label: 'Live demo', href: 'https://perryspies.duckdns.org/', kind: 'live' }],
   },
   {
@@ -42,13 +42,13 @@ export const projects: Project[] = [
     provenance: 'github-profile',
     categories: ['Backend Systems'],
     overview:
-      'A from-scratch immutable ledger with Proof-of-Work mining and SHA-256 transaction signing.',
+      'An object-oriented Java (Spring Boot) payment ledger where every transaction is digitally signed and chained (RSA, SHA-256, Proof-of-Work), giving businesses a tamper-proof audit trail (October 2025).',
     problem: 'Recording payments in a ledger that nobody can quietly rewrite.',
     approach: [
-      'Custom data structures (linked blockchain, transaction pool) behind RESTful APIs.',
-      'Full-stack deployment: React/TypeScript frontend and a Dockerized backend on Render.',
+      'Payment rules (sufficient balance, valid receiver, pending-transaction queue) enforced through REST APIs, so invalid payments are blocked before recording.',
+      'Shipped full-stack with a React/TypeScript frontend, Docker and Render, with real-time balance tracking.',
     ],
-    tech: ['Java', 'Spring Boot', 'React', 'TypeScript', 'SHA-256', 'Docker', 'Render'],
+    tech: ['Java', 'Spring Boot', 'REST APIs', 'React', 'RSA', 'SHA-256', 'Docker', 'Render'],
     results: [],
     links: [{ label: 'Source on GitHub', href: 'https://github.com/kabir-999/Payment_ledger_system', kind: 'source' }],
   },
@@ -63,14 +63,14 @@ export const projects: Project[] = [
     provenance: 'brief',
     categories: ['Computer Vision'],
     overview:
-      'Face anti-spoofing using depth estimation and ResNet18. The portfolio also lists a face recognition and anti-spoofing build from the K2S2 Digistrat Solutions internship (Jun–Sep 2025).',
+      'Face anti-spoofing using depth estimation and ResNet18. Also a real-time face recognition and anti-spoofing pipeline for KYC authentication, built during the K2S2 Digistrat Solutions internship (Jun–Sep 2025).',
     problem: 'Telling a real face from a photo, screen or mask, even for attacks never seen in training.',
     approach: [
       'Depth estimation combined with a ResNet18 classifier.',
-      'K2S2 internship build: a Vision Transformer trained on 60,000+ images to classify genuine faces versus spoofing attacks.',
+      'K2S2 pipeline: a Vision Transformer trained on 60,000+ images for face liveness detection in live camera-based KYC authentication.',
     ],
     tech: ['Depth estimation', 'ResNet18', 'Vision Transformer', 'Computer vision'],
-    results: [{ label: 'Detection accuracy (ViT, 60,000+ images)', value: '88%' }],
+    results: [{ label: 'Face liveness accuracy (ViT, 60,000+ images)', value: '88%' }],
     links: [],
   },
   {
@@ -96,8 +96,8 @@ export const projects: Project[] = [
   },
   {
     id: 'drone',
-    name: 'Audio-Based Drone Detection',
-    shortName: 'Drone Audio',
+    name: 'Multi-Modal Drone Detection (C-UAS)',
+    shortName: 'Drone C-UAS',
     kitNumber: 6,
     naturalPosition: 'CDM',
     squadRole: 'Defensive midfielder',
@@ -105,13 +105,13 @@ export const projects: Project[] = [
     provenance: 'brief',
     categories: ['Applied ML & NLP'],
     overview:
-      'Audio-based drone detection using spectral features, background calibration and XGBoost.',
+      'Counter-UAS drone detection combining passive acoustic and visual intelligence, built at Larsen & Toubro. An earlier acoustic baseline used spectral features, background calibration and XGBoost.',
     problem: 'Hearing a drone through ambient noise when it is far from the microphone.',
     approach: [
       'Spectral features with background calibration, classified with XGBoost.',
-      'Built a CRNN with attention pooling on a gain-invariant, multi-channel time-frequency front end for acoustic drone classification, robust to gain and microphone variation, with a harmonic-comb channel to cut misclassifications.',
+      'L&T C-UAS system: a gain-invariant, harmonic feature-based CRNN classifies background, multirotor and IC-engine sounds, and a multi-view YOLO11s ensemble with ViT classification and path tracking handles drone-vs-bird detection.',
     ],
-    tech: ['Spectral features', 'Background calibration', 'XGBoost'],
+    tech: ['CRNN', 'YOLO11s', 'Vision Transformer', 'Spectral features', 'Background calibration', 'XGBoost'],
     results: [
       { label: 'Test accuracy', value: '95.3%' },
       { label: 'Test balanced accuracy', value: '92.3%' },
@@ -172,11 +172,11 @@ export const projects: Project[] = [
     provenance: 'portfolio',
     categories: ['Applied ML & NLP', 'Backend Systems'],
     overview:
-      'A latency digital twin for Transformers (October 2026): a physics-based simulator and a calibrated Ridge predictor across three architectures, with a hybrid-RAG chat system on top.',
+      'A Transformer latency digital twin across three architectures (October 2026), with scaling and calibration ablations, a KV-cache reuse vs. recomputation comparison, and an online loop that retrains the predictor as new observations arrive.',
     problem: 'Predicting how fast a Transformer will run before you run it.',
     approach: [
-      'Physics-based simulator plus a calibrated Ridge predictor, validated on a held-out sequence-length split.',
-      'Hybrid RAG (FAISS + BM25, fused with reciprocal-rank fusion) over 9,113 chunks.',
+      'Physics-based simulator plus a calibrated Ridge regression predictor, validated on held-out sequence lengths.',
+      'Hybrid RAG (FAISS + BM25 with RRF) over 9,113 chunks.',
     ],
     tech: ['PyTorch', 'Hugging Face', 'FAISS', 'FastAPI', 'React', 'TypeScript'],
     results: [
@@ -211,7 +211,7 @@ export const projects: Project[] = [
     id: 'artifact',
     name: 'Artifact Identifier',
     shortName: 'Artifact ID',
-    kitNumber: 11,
+    kitNumber: 17,
     naturalPosition: 'LW',
     squadRole: 'Left winger',
     status: 'source',
@@ -307,13 +307,13 @@ export const projects: Project[] = [
     provenance: 'portfolio',
     categories: ['Computer Vision'],
     overview:
-      'AI-powered smart glasses for real-time object detection and scene analysis, built during the Meera AI Tech internship (Sept 2025 – March 2026).',
+      'AI-powered smart glasses for real-time object detection and scene analysis, built as Founding AI Engineer at Meera AI Tech (Sept 2025 – March 2026).',
     problem: 'Helping visually impaired users understand the world around them in real time.',
     approach: [
       'YOLO and Qwen-2.5 for real-time object detection and scene analysis.',
-      'FaceNet for face recognition, PaddleOCR for reading text, and Whisper for speech-to-text and text-to-speech.',
+      'Face recognition, EasyOCR for reading text, and Whisper for speech-to-text and text-to-speech.',
     ],
-    tech: ['YOLO', 'Qwen-2.5', 'FaceNet', 'PaddleOCR', 'Whisper (STT/TTS)'],
+    tech: ['YOLO', 'Qwen-2.5', 'EasyOCR', 'Face recognition', 'Whisper (STT/TTS)'],
     results: [],
     links: [],
   },
@@ -328,14 +328,61 @@ export const projects: Project[] = [
     provenance: 'portfolio',
     categories: ['Applied ML & NLP'],
     overview:
-      'A no-code AI platform for end-to-end mobile app development: users generate full Android and iOS applications from prompts, with an in-browser emulator for real-time preview and testing.',
+      'A no-code platform that generates Android apps from text prompts, with an in-browser emulator to test them.',
     problem: 'Building a mobile app without writing code.',
     approach: [
-      'Agentic architecture for automated app generation and deployment.',
-      'In-browser emulator for real-time preview and testing; APK builds and optional source delivery.',
+      'Agentic architecture for automated app generation from a text prompt.',
+      'In-browser emulator for instant preview and testing of the generated app.',
     ],
-    tech: ['Agentic AI', 'Android', 'iOS', 'In-browser emulator'],
+    tech: ['Agentic AI', 'Android', 'In-browser emulator'],
     results: [],
+    links: [],
+  },
+  {
+    id: 'shelfsight',
+    name: 'ShelfSight — Book-Spine Vision Agent',
+    shortName: 'ShelfSight',
+    kitNumber: 11,
+    naturalPosition: 'LW',
+    squadRole: 'Left winger',
+    status: 'documented',
+    provenance: 'brief',
+    categories: ['Computer Vision', 'Applied ML & NLP'],
+    overview:
+      'An end-to-end vision agent (FastAPI, WebSocket, Next.js) that records a shelf sweep at 6–7 fps and returns a priced claim packet 18.6 s after Stop in a 2-book test sweep (November 2026).',
+    problem: 'Turning a video sweep of a bookshelf into correctly identified, priced books.',
+    approach: [
+      'YOLOv8, YOLO-World, a CLIP book gate and PaddleOCR text bands read stacked spines, with no wrong titles on the test stack.',
+      'Every price comes from eBay and Google Shopping listings, never an LLM, via parallel lookups, outage fallbacks and a Whisper voice agent.',
+    ],
+    tech: ['YOLOv8', 'YOLO-World', 'CLIP', 'PaddleOCR', 'Whisper', 'FastAPI', 'Next.js'],
+    results: [
+      { label: 'Correct IDs on test stack (was 2 of 8)', value: '7 of 8' },
+      { label: 'Claim packet after Stop (2-book sweep)', value: '18.6 s' },
+      { label: 'Pricing time (was 27 s)', value: '4 s' },
+      { label: 'Automated tests', value: '82' },
+    ],
+    links: [],
+  },
+  {
+    id: 'tabrag',
+    name: 'TabRAG — Offline On-Device RAG',
+    shortName: 'TabRAG',
+    kitNumber: 2,
+    naturalPosition: 'RB',
+    squadRole: 'Right-back',
+    status: 'documented',
+    provenance: 'brief',
+    categories: ['Applied ML & NLP'],
+    overview:
+      'An offline, on-device RAG system for iPad, built at Larsen & Toubro (2026) for grounded, privacy-preserving generation with no network call.',
+    problem: 'Answering questions from documents on an iPad without sending data to the cloud.',
+    approach: [
+      'SwiftUI app running llama.cpp with Qwen2.5-1.5B fully on the device.',
+      'Hybrid retrieval: FAISS dense search and BM25 sparse search fused with Reciprocal Rank Fusion.',
+    ],
+    tech: ['SwiftUI', 'llama.cpp', 'Qwen2.5-1.5B', 'FAISS', 'BM25', 'RRF'],
+    results: [{ label: 'Document chunks indexed', value: '475' }],
     links: [],
   },
 ]

@@ -20,7 +20,7 @@ describe('data integrity', () => {
   it('the same eleven start in every formation and the rest are on the bench', () => {
     const starters = (fid: string) => formations.find((f) => f.id === fid)!.slots.map((s) => s.projectId).sort()
     for (const f of formations) expect(starters(f.id)).toEqual(starters(formations[0].id))
-    expect(projects.length - 11).toBe(4)
+    expect(projects.length - 11).toBe(6)
   })
 
   it('Twinformer wears 10 and plays RW in the 4-3-3', () => {

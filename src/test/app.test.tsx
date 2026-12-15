@@ -58,7 +58,7 @@ describe('intro', () => {
 describe('headquarters and navigation', () => {
   it('shows verified manager info and real links only', async () => {
     await enterClub()
-    expect(screen.getAllByText(/project trainee, ai\/ml/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/multimodal ai research engineer @/i).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/larsen & toubro/i).length).toBeGreaterThan(0)
     expect(screen.queryByRole('link', { name: /live demo/i })).not.toBeInTheDocument()
   })
@@ -108,12 +108,12 @@ describe('squad, formations and profiles', () => {
   const pitch = () => screen.getByRole('group', { name: /tactical pitch/i })
   const marker = (name: RegExp) => within(pitch()).getByRole('button', { name })
 
-  it('renders 11 selectable markers and a five-player bench in the default 4-3-3', async () => {
+  it('renders 11 selectable markers and a six-player bench in the default 4-3-3', async () => {
     await goSquad()
     expect(screen.getByRole('group', { name: /4-3-3/ })).toBeInTheDocument()
     expect(within(pitch()).getAllByRole('button')).toHaveLength(11)
     expect(within(pitch()).queryAllByRole('img', { name: /open .* slot/i })).toHaveLength(0)
-    expect(within(screen.getByRole('region', { name: /substitutes bench/i })).getAllByRole('button')).toHaveLength(4)
+    expect(within(screen.getByRole('region', { name: /substitutes bench/i })).getAllByRole("button")).toHaveLength(6)
     expect(marker(/twinformer/i)).toHaveAccessibleName(/playing RW/i)
   })
 
@@ -168,7 +168,7 @@ describe('squad, formations and profiles', () => {
     await user.click(screen.getByRole('button', { name: 'Backend Systems' }))
     expect(screen.getByRole('button', { name: 'Backend Systems' })).toHaveAttribute('aria-pressed', 'true')
     expect(marker(/perry/i).className).not.toMatch(/opacity-25/)
-    expect(marker(/artifact/i).className).toMatch(/opacity-25/)
+    expect(marker(/shelfsight/i).className).toMatch(/opacity-25/)
   })
 
   it('next and previous player step through the squad by kit number', async () => {
@@ -176,7 +176,7 @@ describe('squad, formations and profiles', () => {
     await user.click(marker(/perry/i))
     const panel = screen.getByRole('complementary', { name: /selected player/i })
     await user.click(within(panel).getByRole('button', { name: /next player/i }))
-    expect(within(screen.getByRole('complementary', { name: /selected player/i })).getByRole('heading', { level: 2 })).toHaveTextContent(/crop disease/i)
+    expect(within(screen.getByRole('complementary', { name: /selected player/i })).getByRole('heading', { level: 2 })).toHaveTextContent(/tabrag/i)
     await user.click(within(screen.getByRole('complementary', { name: /selected player/i })).getByRole('button', { name: /previous player/i }))
     expect(within(screen.getByRole('complementary', { name: /selected player/i })).getByRole('heading', { level: 2 })).toHaveTextContent(/perry/i)
   })
@@ -187,7 +187,7 @@ describe('squad, formations and profiles', () => {
     const panel = () => screen.getByRole('complementary', { name: /selected player/i })
     expect(within(panel()).getByRole('heading', { level: 2 })).toHaveTextContent(/perry/i)
     await user.keyboard('{ArrowRight}')
-    expect(within(panel()).getByRole('heading', { level: 2 })).toHaveTextContent(/crop/i)
+    expect(within(panel()).getByRole('heading', { level: 2 })).toHaveTextContent(/tabrag/i)
     await user.keyboard('{Escape}')
     expect(screen.getByText(/select a player/i)).toBeInTheDocument()
     await user.keyboard('3')

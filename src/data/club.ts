@@ -8,7 +8,7 @@ export const manager = {
   name: 'Kabir Mathur',
   headline: 'AI/ML Engineer · Full-Stack Systems · Applied Computer Vision',
   location: 'Mumbai, India',
-  bio: "I'm a data science student and AI/ML developer from Mumbai. I've built smart glasses for the visually impaired, a no-code app generator and a real-time PPE detection system, and I lead my department's tech teams.",
+  bio: "I'm a data science student and AI/ML developer from Mumbai. I've built a multi-modal drone detection system at L&T, assistive smart glasses for the visually impaired and a no-code Android app generator, and I lead my department's tech teams.",
   education: {
     degree: 'B.Tech, Computer Science & Engineering (Data Science)',
     institution: "SVKM's D.J. Sanghvi College of Engineering, Mumbai",
@@ -18,7 +18,7 @@ export const manager = {
   },
   schooling: { institution: 'Poddar Brio International, Badlapur', result: 'Class XII: 76%' },
   currentRole: {
-    title: 'Project Trainee',
+    title: 'Multimodal AI Research Engineer',
     org: 'Larsen & Toubro Precision Engineering and Systems',
   },
   focusAreas: ['Computer Vision', 'Backend Development', 'Software Development', 'Data Pipelines', 'Applied GenAI', 'Agentic AI'],
@@ -34,11 +34,12 @@ export const contact = {
 
 /** Skills, grouped as on the resume. */
 export const techStack: { group: string; items: string[] }[] = [
-  { group: 'Languages', items: ['Python', 'Java', 'SQL'] },
-  { group: 'AI / ML', items: ['Machine Learning', 'Deep Learning', 'NLP', 'Computer Vision', 'Reinforcement Learning', 'RAG', 'AI Agents', 'Agentic AI'] },
-  { group: 'Data Engineering', items: ['Apache Airflow', 'Apache Kafka', 'PySpark', 'PostgreSQL'] },
-  { group: 'Frameworks', items: ['TensorFlow', 'PyTorch', 'LangChain', 'LangGraph', 'n8n', 'Hugging Face', 'OpenCV', 'FAISS'] },
-  { group: 'Development & Cloud', items: ['Flask', 'FastAPI', 'Spring Boot', 'React', 'Firebase', 'MongoDB', 'Docker', 'AWS'] },
+  { group: 'Languages', items: ['Python', 'Java', 'C', 'SQL'] },
+  { group: 'AI / ML', items: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'NLP', 'Reinforcement Learning', 'RAG', 'Multimodal Learning', 'Agentic AI'] },
+  { group: 'Architectures', items: ['Transformers', 'Vision Transformers', 'CNNs', 'CRNNs'] },
+  { group: 'Frameworks & Web', items: ['PyTorch', 'TensorFlow', 'Hugging Face', 'OpenCV', 'FAISS', 'FastAPI', 'Flask', 'Spring Boot', 'React', 'REST'] },
+  { group: 'Data & Cloud', items: ['PostgreSQL', 'MongoDB', 'Firebase', 'Pinecone', 'Docker', 'AWS', 'Vercel', 'Render', 'Airflow', 'Kafka', 'PySpark'] },
+  { group: 'Core', items: ['OOP', 'Java Collections', 'Multithreading', 'UNIX/Linux', 'RDBMS'] },
 ]
 
 /** Real photos, from the portfolio site's assets. Captions only describe what is visible. */
@@ -130,15 +131,15 @@ export const careerMilestones: CareerMilestone[] = [
     period: 'Jun – Sep 2025',
     title: 'AI/ML Intern — K2S2 Digistrat Solutions',
     kind: 'experience',
-    summary: 'Developed a real-time camera-based face recognition and anti-spoofing application for live authentication.',
-    details: [],
+    summary: 'Built a real-time face recognition and anti-spoofing pipeline for live camera-based authentication in KYC workflows.',
+    details: ['Trained a Vision Transformer on 60,000+ images, achieving 88% accuracy in face liveness detection.'],
   },
   {
     id: 'meera',
     period: 'Sep 2025 – Mar 2026',
-    title: 'AI/ML Intern — Meera AI Tech',
+    title: 'Founding AI Engineer — Meera AI Tech',
     kind: 'experience',
-    summary: 'Built AI smart glasses for visually impaired users and a no-code platform that generates mobile apps from prompts.',
+    summary: 'Built a real-time multimodal pipeline for assistive smart glasses (Qwen-2.5, YOLO, EasyOCR, face recognition) and a no-code platform that generates Android apps from text prompts.',
     details: [],
   },
   {
@@ -160,12 +161,12 @@ export const careerMilestones: CareerMilestone[] = [
   {
     id: 'lt-trainee',
     period: 'Jul 2026 – Present',
-    title: 'Project Trainee — Larsen & Toubro Precision Engineering and Systems',
+    title: 'Multimodal AI Research Engineer — Larsen & Toubro Precision Engineering and Systems',
     kind: 'experience',
-    summary: 'Acoustic classification with CRNNs.',
+    summary: 'Multi-modal C-UAS detection and an offline on-device RAG system.',
     details: [
-      'Designed a gain-invariant, multi-channel time-frequency front end for CRNN acoustic classification, making the model robust to recording gain and microphone variation.',
-      'Built and cross-validated a CRNN with attention pooling, replacing handcrafted features with learned representations and adding a harmonic-comb channel to reduce frequent misclassifications.',
+      'Built a multi-modal C-UAS detection system combining passive acoustic and visual intelligence: a gain-invariant harmonic feature-based CRNN for classifying background, multirotor and IC-engine sounds, and a multi-view YOLO11s ensemble with ViT classification and path tracking for drone-vs-bird detection.',
+      'Built TabRAG, an offline on-device RAG system for iPad using SwiftUI, llama.cpp and Qwen2.5-1.5B, with hybrid retrieval (FAISS, BM25 and Reciprocal Rank Fusion) across 475 document chunks.',
     ],
     current: true,
   },

@@ -14,55 +14,76 @@ Stack: React 19 · TypeScript · Vite · Tailwind CSS v4 · Motion · Lucide. No
 - Location: Mumbai, India
 - Education: B.Tech, Computer Science & Engineering (Data Science), SVKM's D.J. Sanghvi College of Engineering, Mumbai (2023–2027), CGPA 8.648/10, Honours in Financial Computing
 - Schooling: Poddar Brio International, Badlapur (Class XII: 76%)
-- Current role: Project Trainee, Larsen & Toubro Precision Engineering and Systems
+- Current role: Multimodal AI Research Engineer, Larsen & Toubro Precision Engineering and Systems
 
-I'm a data science student and AI/ML developer from Mumbai. I've built smart glasses for the visually impaired, a no-code app generator and a real-time PPE detection system, and I lead my department's tech teams.
+I'm a data science student and AI/ML developer from Mumbai. I've built a multi-modal drone detection system at L&T, assistive smart glasses for the visually impaired and a no-code Android app generator, and I lead my department's tech teams.
 
 ## Skills
-- **Languages:** Python, Java, SQL
-- **AI / ML:** Machine Learning, Deep Learning, NLP, Computer Vision, Reinforcement Learning, RAG, AI Agents, Agentic AI
-- **Data Engineering:** Apache Airflow, Apache Kafka, PySpark, PostgreSQL
-- **Frameworks:** TensorFlow, PyTorch, LangChain, LangGraph, n8n, Hugging Face, OpenCV, FAISS
-- **Development & Cloud:** Flask, FastAPI, Spring Boot, React, Firebase, MongoDB, Docker, AWS
+- **Languages:** Python, Java, C, SQL
+- **AI / ML:** Machine Learning, Deep Learning, Computer Vision, NLP, Reinforcement Learning, RAG, Multimodal Learning, Agentic AI
+- **Architectures:** Transformers, Vision Transformers, CNNs, CRNNs
+- **Frameworks & Web:** PyTorch, TensorFlow, Hugging Face, OpenCV, FAISS, FastAPI, Flask, Spring Boot, React, REST
+- **Data & Cloud:** PostgreSQL, MongoDB, Firebase, Pinecone, Docker, AWS, Vercel, Render, Airflow, Kafka, PySpark
+- **Core:** OOP, Java Collections, Multithreading, UNIX/Linux, RDBMS
 
 ## Squad: projects
-15 projects, each a "player" with a kit number and position.
+17 projects, each a "player" with a kit number and position.
 
 | # | Pos | Project | Category |
 |---|-----|---------|----------|
 | 1 | GK | Perry | Backend Systems |
+| 2 | RB | TabRAG | Applied ML & NLP |
 | 3 | LB | Crop Disease | Computer Vision |
 | 4 | CB | ChainPay | Backend Systems |
 | 5 | CB | Anti-Spoof | Computer Vision |
-| 6 | CDM | Drone Audio | Applied ML & NLP |
+| 6 | CDM | Drone C-UAS | Applied ML & NLP |
 | 7 | CAM | Real Estate | Backend Systems, Applied ML & NLP |
 | 8 | CM | AQI Stream | Data Pipelines |
 | 9 | ST | SafeGuard | Computer Vision |
 | 10 | RW | Twinformer | Applied ML & NLP, Backend Systems |
-| 11 | LW | Artifact ID | Computer Vision |
+| 11 | LW | ShelfSight | Computer Vision, Applied ML & NLP |
 | 12 | RM | FocusFlow | Applied ML & NLP, Backend Systems |
 | 13 | CB | Chain Voting | Backend Systems |
 | 14 | LM | Spectrasense | Computer Vision |
 | 15 | CAM | NoCode Engine | Applied ML & NLP |
 | 16 | RW | Deforestation | Computer Vision |
+| 17 | LW | Artifact ID | Computer Vision |
 
 ### #1 GK — Perry — Automated Web Security Scanner
 *Goalkeeper · Backend Systems*
 
 **Problem it solves:** Finding security holes in a web app without drowning in false alarms.
 
-**Overview:** A vulnerability scanner combining static analysis with headless-Chromium crawling. Also referred to as Sentinel in the project brief.
+**Overview:** A web security scanner that maps endpoints via static analysis and headless-Chromium crawling and tests 12 vulnerability categories, validating each finding through response analysis.
 
 **Architecture**
-- 12 testing modules with anomaly-based validation to cut false positives.
-- Deterministic risk scoring with real-time SSE streaming.
+- Every finding is validated through response analysis, so teams act only on reproducible issues.
+- Coverage/confidence risk scoring, delivered live over SSE on a Dockerized AWS (Linux) deployment.
 
-**Skills used:** FastAPI, Playwright, PostgreSQL, AWS, Docker, React, TypeScript
+**Skills used:** Python, FastAPI, Playwright, React, TypeScript, Docker, AWS
 
 **Results**
-- Testing modules: **12**
+- Vulnerability categories tested: **12**
 
 **Links:** [Live demo](https://perryspies.duckdns.org/)
+
+### #2 RB — TabRAG — Offline On-Device RAG
+*Right-back · Applied ML & NLP*
+
+**Problem it solves:** Answering questions from documents on an iPad without sending data to the cloud.
+
+**Overview:** An offline, on-device RAG system for iPad, built at Larsen & Toubro (2026) for grounded, privacy-preserving generation with no network call.
+
+**Architecture**
+- SwiftUI app running llama.cpp with Qwen2.5-1.5B fully on the device.
+- Hybrid retrieval: FAISS dense search and BM25 sparse search fused with Reciprocal Rank Fusion.
+
+**Skills used:** SwiftUI, llama.cpp, Qwen2.5-1.5B, FAISS, BM25, RRF
+
+**Results**
+- Document chunks indexed: **475**
+
+**Links:** None
 
 ### #3 LB — AI Crop Disease Detection (Shetkari)
 *Left-back · Computer Vision*
@@ -87,13 +108,13 @@ I'm a data science student and AI/ML developer from Mumbai. I've built smart gla
 
 **Problem it solves:** Recording payments in a ledger that nobody can quietly rewrite.
 
-**Overview:** A from-scratch immutable ledger with Proof-of-Work mining and SHA-256 transaction signing.
+**Overview:** An object-oriented Java (Spring Boot) payment ledger where every transaction is digitally signed and chained (RSA, SHA-256, Proof-of-Work), giving businesses a tamper-proof audit trail (October 2025).
 
 **Architecture**
-- Custom data structures (linked blockchain, transaction pool) behind RESTful APIs.
-- Full-stack deployment: React/TypeScript frontend and a Dockerized backend on Render.
+- Payment rules (sufficient balance, valid receiver, pending-transaction queue) enforced through REST APIs, so invalid payments are blocked before recording.
+- Shipped full-stack with a React/TypeScript frontend, Docker and Render, with real-time balance tracking.
 
-**Skills used:** Java, Spring Boot, React, TypeScript, SHA-256, Docker, Render
+**Skills used:** Java, Spring Boot, REST APIs, React, RSA, SHA-256, Docker, Render
 
 **Results**
 - None recorded
@@ -105,31 +126,31 @@ I'm a data science student and AI/ML developer from Mumbai. I've built smart gla
 
 **Problem it solves:** Telling a real face from a photo, screen or mask, even for attacks never seen in training.
 
-**Overview:** Face anti-spoofing using depth estimation and ResNet18. The portfolio also lists a face recognition and anti-spoofing build from the K2S2 Digistrat Solutions internship (Jun–Sep 2025).
+**Overview:** Face anti-spoofing using depth estimation and ResNet18. Also a real-time face recognition and anti-spoofing pipeline for KYC authentication, built during the K2S2 Digistrat Solutions internship (Jun–Sep 2025).
 
 **Architecture**
 - Depth estimation combined with a ResNet18 classifier.
-- K2S2 internship build: a Vision Transformer trained on 60,000+ images to classify genuine faces versus spoofing attacks.
+- K2S2 pipeline: a Vision Transformer trained on 60,000+ images for face liveness detection in live camera-based KYC authentication.
 
 **Skills used:** Depth estimation, ResNet18, Vision Transformer, Computer vision
 
 **Results**
-- Detection accuracy (ViT, 60,000+ images): **88%**
+- Face liveness accuracy (ViT, 60,000+ images): **88%**
 
 **Links:** None
 
-### #6 CDM — Audio-Based Drone Detection
+### #6 CDM — Multi-Modal Drone Detection (C-UAS)
 *Defensive midfielder · Applied ML & NLP*
 
 **Problem it solves:** Hearing a drone through ambient noise when it is far from the microphone.
 
-**Overview:** Audio-based drone detection using spectral features, background calibration and XGBoost.
+**Overview:** Counter-UAS drone detection combining passive acoustic and visual intelligence, built at Larsen & Toubro. An earlier acoustic baseline used spectral features, background calibration and XGBoost.
 
 **Architecture**
 - Spectral features with background calibration, classified with XGBoost.
-- Built a CRNN with attention pooling on a gain-invariant, multi-channel time-frequency front end for acoustic drone classification, robust to gain and microphone variation, with a harmonic-comb channel to cut misclassifications.
+- L&T C-UAS system: a gain-invariant, harmonic feature-based CRNN classifies background, multirotor and IC-engine sounds, and a multi-view YOLO11s ensemble with ViT classification and path tracking handles drone-vs-bird detection.
 
-**Skills used:** Spectral features, Background calibration, XGBoost
+**Skills used:** CRNN, YOLO11s, Vision Transformer, Spectral features, Background calibration, XGBoost
 
 **Results**
 - Test accuracy: **95.3%**
@@ -201,11 +222,11 @@ I'm a data science student and AI/ML developer from Mumbai. I've built smart gla
 
 **Problem it solves:** Predicting how fast a Transformer will run before you run it.
 
-**Overview:** A latency digital twin for Transformers (October 2026): a physics-based simulator and a calibrated Ridge predictor across three architectures, with a hybrid-RAG chat system on top.
+**Overview:** A Transformer latency digital twin across three architectures (October 2026), with scaling and calibration ablations, a KV-cache reuse vs. recomputation comparison, and an online loop that retrains the predictor as new observations arrive.
 
 **Architecture**
-- Physics-based simulator plus a calibrated Ridge predictor, validated on a held-out sequence-length split.
-- Hybrid RAG (FAISS + BM25, fused with reciprocal-rank fusion) over 9,113 chunks.
+- Physics-based simulator plus a calibrated Ridge regression predictor, validated on held-out sequence lengths.
+- Hybrid RAG (FAISS + BM25 with RRF) over 9,113 chunks.
 
 **Skills used:** PyTorch, Hugging Face, FAISS, FastAPI, React, TypeScript
 
@@ -217,23 +238,26 @@ I'm a data science student and AI/ML developer from Mumbai. I've built smart gla
 
 **Links:** [Source on GitHub](https://github.com/kabir-999/Twinformer)
 
-### #11 LW — Artifact Identifier
-*Left winger · Computer Vision*
+### #11 LW — ShelfSight — Book-Spine Vision Agent
+*Left winger · Computer Vision, Applied ML & NLP*
 
-**Problem it solves:** Identifying historical artifacts and checking whether they are authentic.
+**Problem it solves:** Turning a video sweep of a bookshelf into correctly identified, priced books.
 
-**Overview:** An end-to-end AI pipeline that classifies historical artifacts, checks authenticity with CNNs and extracts metadata such as era, origin, material and condition from images.
+**Overview:** An end-to-end vision agent (FastAPI, WebSocket, Next.js) that records a shelf sweep at 6–7 fps and returns a priced claim packet 18.6 s after Stop in a 2-book test sweep (November 2026).
 
 **Architecture**
-- CNN-based classification and authenticity validation; metadata extraction (era, origin, material, condition).
-- OpenCV crack detection, Blender 3D restoration and AR.js in-browser visualisation.
+- YOLOv8, YOLO-World, a CLIP book gate and PaddleOCR text bands read stacked spines, with no wrong titles on the test stack.
+- Every price comes from eBay and Google Shopping listings, never an LLM, via parallel lookups, outage fallbacks and a Whisper voice agent.
 
-**Skills used:** TensorFlow, NumPy, Pandas, Flask, OpenCV, Blender, AR.js, HTML/CSS
+**Skills used:** YOLOv8, YOLO-World, CLIP, PaddleOCR, Whisper, FastAPI, Next.js
 
 **Results**
-- None recorded
+- Correct IDs on test stack (was 2 of 8): **7 of 8**
+- Claim packet after Stop (2-book sweep): **18.6 s**
+- Pricing time (was 27 s): **4 s**
+- Automated tests: **82**
 
-**Links:** [Source on GitHub](https://github.com/kabir-999/authenticity-check)
+**Links:** None
 
 ### #12 RM — FocusFlow — AI Productivity & Burnout Management
 *Substitute · Applied ML & NLP, Backend Systems*
@@ -276,13 +300,13 @@ I'm a data science student and AI/ML developer from Mumbai. I've built smart gla
 
 **Problem it solves:** Helping visually impaired users understand the world around them in real time.
 
-**Overview:** AI-powered smart glasses for real-time object detection and scene analysis, built during the Meera AI Tech internship (Sept 2025 – March 2026).
+**Overview:** AI-powered smart glasses for real-time object detection and scene analysis, built as Founding AI Engineer at Meera AI Tech (Sept 2025 – March 2026).
 
 **Architecture**
 - YOLO and Qwen-2.5 for real-time object detection and scene analysis.
-- FaceNet for face recognition, PaddleOCR for reading text, and Whisper for speech-to-text and text-to-speech.
+- Face recognition, EasyOCR for reading text, and Whisper for speech-to-text and text-to-speech.
 
-**Skills used:** YOLO, Qwen-2.5, FaceNet, PaddleOCR, Whisper (STT/TTS)
+**Skills used:** YOLO, Qwen-2.5, EasyOCR, Face recognition, Whisper (STT/TTS)
 
 **Results**
 - None recorded
@@ -294,13 +318,13 @@ I'm a data science student and AI/ML developer from Mumbai. I've built smart gla
 
 **Problem it solves:** Building a mobile app without writing code.
 
-**Overview:** A no-code AI platform for end-to-end mobile app development: users generate full Android and iOS applications from prompts, with an in-browser emulator for real-time preview and testing.
+**Overview:** A no-code platform that generates Android apps from text prompts, with an in-browser emulator to test them.
 
 **Architecture**
-- Agentic architecture for automated app generation and deployment.
-- In-browser emulator for real-time preview and testing; APK builds and optional source delivery.
+- Agentic architecture for automated app generation from a text prompt.
+- In-browser emulator for instant preview and testing of the generated app.
 
-**Skills used:** Agentic AI, Android, iOS, In-browser emulator
+**Skills used:** Agentic AI, Android, In-browser emulator
 
 **Results**
 - None recorded
@@ -325,14 +349,32 @@ I'm a data science student and AI/ML developer from Mumbai. I've built smart gla
 
 **Links:** [Source on GitHub](https://github.com/kabir-999/ipd)
 
+### #17 LW — Artifact Identifier
+*Left winger · Computer Vision*
+
+**Problem it solves:** Identifying historical artifacts and checking whether they are authentic.
+
+**Overview:** An end-to-end AI pipeline that classifies historical artifacts, checks authenticity with CNNs and extracts metadata such as era, origin, material and condition from images.
+
+**Architecture**
+- CNN-based classification and authenticity validation; metadata extraction (era, origin, material, condition).
+- OpenCV crack detection, Blender 3D restoration and AR.js in-browser visualisation.
+
+**Skills used:** TensorFlow, NumPy, Pandas, Flask, OpenCV, Blender, AR.js, HTML/CSS
+
+**Results**
+- None recorded
+
+**Links:** [Source on GitHub](https://github.com/kabir-999/authenticity-check)
+
 ## Formations
 The same starting XI in three tactical views; the remaining projects sit on the bench.
 
-**4-3-3:** Perry, Crop Disease, ChainPay, Anti-Spoof, Spectrasense, AQI Stream, Drone Audio, NoCode Engine, Artifact ID, SafeGuard, Twinformer
+**4-3-3:** Perry, Crop Disease, ChainPay, Anti-Spoof, Spectrasense, AQI Stream, Drone C-UAS, NoCode Engine, ShelfSight, SafeGuard, Twinformer
 
-**4-2-3-1:** Perry, Crop Disease, ChainPay, Anti-Spoof, Spectrasense, Drone Audio, AQI Stream, Artifact ID, NoCode Engine, Twinformer, SafeGuard
+**4-2-3-1:** Perry, Crop Disease, ChainPay, Anti-Spoof, Spectrasense, Drone C-UAS, AQI Stream, ShelfSight, NoCode Engine, Twinformer, SafeGuard
 
-**3-5-2:** Perry, Anti-Spoof, ChainPay, NoCode Engine, Crop Disease, AQI Stream, Drone Audio, Twinformer, Spectrasense, Artifact ID, SafeGuard
+**3-5-2:** Perry, Anti-Spoof, ChainPay, NoCode Engine, Crop Disease, AQI Stream, Drone C-UAS, Twinformer, Spectrasense, ShelfSight, SafeGuard
 
 ## Career timeline
 - **Class XII** — Poddar Brio International, Badlapur _(education)_. Higher secondary education, Class XII. Class XII: 76%.
@@ -343,11 +385,11 @@ The same starting XI in three tactical views; the remaining projects sit on the 
 - **Feb 2025** — Co-Captain, Data Science Department _(leadership)_. Led 200+ students to 1st place in a 6-department interdepartmental tournament.
 - **Mar 2025** — AWS Academy: Cloud Foundations — Certified _(certification)_. Certified.
 - **1 Jul 2025** — Coders Arena 2025 (The Battle of Algorithms) — Finalist _(competition)_. Cracked 4 of 5 problems in the final showdown and made the ultimate round.
-- **Jun – Sep 2025** — AI/ML Intern — K2S2 Digistrat Solutions _(experience)_. Developed a real-time camera-based face recognition and anti-spoofing application for live authentication.
-- **Sep 2025 – Mar 2026** — AI/ML Intern — Meera AI Tech _(experience)_. Built AI smart glasses for visually impaired users and a no-code platform that generates mobile apps from prompts.
+- **Jun – Sep 2025** — AI/ML Intern — K2S2 Digistrat Solutions _(experience)_. Built a real-time face recognition and anti-spoofing pipeline for live camera-based authentication in KYC workflows. Trained a Vision Transformer on 60,000+ images, achieving 88% accuracy in face liveness detection.
+- **Sep 2025 – Mar 2026** — Founding AI Engineer — Meera AI Tech _(experience)_. Built a real-time multimodal pipeline for assistive smart glasses (Qwen-2.5, YOLO, EasyOCR, face recognition) and a no-code platform that generates Android apps from text prompts.
 - **Coursera** — Generative AI for Data Science — Microsoft _(certification)_. Certificate.
 - **Jul 2026** — Amazon ML Summer School — Selected _(certification)_. Selected.
-- **Jul 2026 – Present** — Project Trainee — Larsen & Toubro Precision Engineering and Systems _(experience)_. Acoustic classification with CRNNs. Designed a gain-invariant, multi-channel time-frequency front end for CRNN acoustic classification, making the model robust to recording gain and microphone variation. Built and cross-validated a CRNN with attention pooling, replacing handcrafted features with learned representations and adding a harmonic-comb channel to reduce frequent misclassifications.
+- **Jul 2026 – Present** — Multimodal AI Research Engineer — Larsen & Toubro Precision Engineering and Systems _(experience)_. Multi-modal C-UAS detection and an offline on-device RAG system. Built a multi-modal C-UAS detection system combining passive acoustic and visual intelligence: a gain-invariant harmonic feature-based CRNN for classifying background, multirotor and IC-engine sounds, and a multi-view YOLO11s ensemble with ViT classification and path tracking for drone-vs-bird detection. Built TabRAG, an offline on-device RAG system for iPad using SwiftUI, llama.cpp and Qwen2.5-1.5B, with hybrid retrieval (FAISS, BM25 and Reciprocal Rank Fusion) across 475 document chunks.
 
 ## Ballon d'Or
 Top projects, ranked, with project dates.
@@ -367,7 +409,7 @@ Top projects, ranked, with project dates.
 Playable what-would-you-do exercises. Every consequence is hypothetical; none claims a measured result.
 
 ### Drone detection in noisy environments
-*Project: Audio-Based Drone Detection*
+*Project: Multi-Modal Drone Detection (C-UAS)*
 
 A drone audio classification system becomes less reliable when the drone is far from the microphone and its signal resembles ambient noise. The documented pipeline uses spectral features, background calibration and XGBoost, and its drone recall (86.2%) trails its non-drone recall (98.5%). You have one sprint. Where do you invest it?
 
@@ -726,11 +768,7 @@ _Caution: This path is hypothetical and no coverage experiment is documented._
 - Email: mathurkabir336@gmail.com
 - LinkedIn: https://linkedin.com/in/kabir-2005-Mathur
 - GitHub: https://github.com/kabir-999
-- Resume: `public/Kabir_Mathur_Resume.pdf`
-
-npm run build      # typecheck + production build into dist/
-npm run preview    # serve the production build at http://localhost:4173
-```
+- Resumes: `public/Kabir_Mathur_Resume.pdf` (AI/ML) and `public/Kabir_Mathur_Full_Stack.pdf` (full-stack)
 
 ## Run locally
 
@@ -792,7 +830,6 @@ Each fact has one home: dated events on the Career timeline, certificates and te
 - Dates for certifications, L&T start date, and project dates.
 - Student-leadership milestones (none were supplied, so none are shown).
 - Future ambitions (a visible placeholder on the Club Profile).
-- Confirm whether "Perry" and "Sentinel" are the same project (currently noted as "also referred to as Sentinel in the project brief").
 - Source note: your live portfolio (`kabir999.vercel.app`) is client-rendered and could not be read, so the GitHub profile was used instead.
 
 ## Storage & privacy

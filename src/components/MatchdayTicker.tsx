@@ -12,9 +12,9 @@ const tags: Record<MilestoneKind, string> = {
 }
 
 /** News ticker built from the career data, newest first. Nothing here is typed in twice. */
-const twin = projectById('twinformer')
+const twin = projectById('shelfsight')
 const items = [
-  ...(twin ? [{ id: 'twin', tag: 'New signing', text: `${twin.shortName} joins the squad as #${twin.kitNumber}`, when: 'Oct 2026' }] : []),
+  ...(twin ? [{ id: 'twin', tag: 'New signing', text: `${twin.shortName} joins the squad as #${twin.kitNumber}`, when: 'Nov 2026' }] : []),
   ...[...careerMilestones].reverse().map((m) => ({ id: m.id, tag: tags[m.kind], text: m.title, when: m.period })),
 ]
 

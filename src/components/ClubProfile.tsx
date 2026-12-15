@@ -51,12 +51,15 @@ export default function ClubProfile({ onOpenProject }: { onOpenProject: (id: str
                 <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </li>
-            <li className="grid grid-cols-3 gap-2">
-              <a href="/Kabir_Mathur_Resume.pdf" download className="ts-none btn !justify-between !border-[#e8c36a] !bg-[#e8c36a] !px-3 !text-sm !text-[#1a1305] hover:!bg-[#f3e2a0]">
+            <li className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <a href="/Kabir_Mathur_Resume.pdf" download className="ts-none btn !justify-between !gap-1 !border-[#e8c36a] !bg-[#e8c36a] !px-2.5 !text-sm !text-[#1a1305] hover:!bg-[#f3e2a0]">
                 Resume <Download size={14} aria-hidden="true" />
               </a>
+              <a href="/Kabir_Mathur_Full_Stack.pdf" download className="ts-none btn !justify-between !gap-1 !border-[#e8c36a] !bg-[#e8c36a] !px-2.5 !text-sm !text-[#1a1305] hover:!bg-[#f3e2a0]">
+                Full-stack <Download size={14} aria-hidden="true" />
+              </a>
               {contact.links.map((l) => (
-                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="ts-none btn !justify-between !border-[#e8c36a] !bg-[#e8c36a] !px-3 !text-sm !text-[#1a1305] hover:!bg-[#f3e2a0]">
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="ts-none btn !justify-between !gap-1 !border-[#e8c36a] !bg-[#e8c36a] !px-2.5 !text-sm !text-[#1a1305] hover:!bg-[#f3e2a0]">
                   {l.label} <ExternalLink size={14} aria-hidden="true" /><span className="visually-hidden">(opens in a new tab)</span>
                 </a>
               ))}
